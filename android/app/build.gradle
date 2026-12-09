@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+// Oyunun web dosyaları (depo kökündeki index.html, words.js, vendor/) derlemede APK'nın assets klasörüne kopyalanır.
+// Böylece web sürümü ile Android sürümü tek kod tabanından çıkar.
+def webOut = "$buildDir/generated/webassets"
+tasks.register('syncWeb', Sync) {
+    from(rootProject.file('..')) { include 'index.html', 'words.js', 'vendor/**' }
+    into webOut
+}
+tasks.named('preBuild') { dependsOn 'syncWeb' }
+
+android {
+    namespace 'io.github.ef777.sozustasi'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.ef777.sozustasi'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '3.0'
+    }
+    sourceSets { main { assets.srcDirs += [webOut] } }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Yan yükleme (sideload) için hata ayıklama anahtarıyla imzalanır; Play Store için kendi anahtarınızı kullanın.
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

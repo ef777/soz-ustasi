@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#03020a">
 <title>Söz Ustası — 3D Canlı Kelime Yarışması</title>
 <style>
 :root{--gold:#ffc94a;--cyan:#38e1ff;--mag:#ff3da5;--bg:rgba(8,10,28,.80)}
@@ -126,10 +127,89 @@ td.p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .row2 .btn{flex:1}
 .sec{background:rgba(255,255,255,.1)!important;box-shadow:none!important;color:#fff!important}
 #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#03020a;font-size:15px;letter-spacing:4px;color:var(--gold)}
+/* ---------- menü ekleri: günün yarışması, kelime defteri, paylaş ---------- */
+.row3{display:flex;gap:8px;margin-top:10px}
+.row3 .btn{flex:1;padding:12px 10px;font-size:13.5px;letter-spacing:1px;margin:0}
+#btnDaily{background:linear-gradient(180deg,#2bd4ff,#0b7fb0);box-shadow:0 0 18px rgba(56,225,255,.35);flex-direction:column;gap:3px}
+#btnDaily small{font-size:10.5px;letter-spacing:1px;opacity:.85;font-weight:600}
+#btnBook{background:linear-gradient(180deg,#8a5cff,#4b23b0);box-shadow:0 0 18px rgba(140,90,255,.35)}
+#btnShare{background:linear-gradient(180deg,#2bd47a,#0d8a48)!important;color:#fff!important;box-shadow:0 0 18px rgba(40,210,120,.35)!important}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px}
+.stats4 div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px;text-align:center}
+.stats4 b{display:block;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats4 span{font-size:10px;letter-spacing:2px;opacity:.65}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;border-radius:8px;padding:8px;font:700 12.5px 'Segoe UI',system-ui,sans-serif;letter-spacing:1px}
+.tabs button.sel{border-color:var(--gold);background:rgba(255,201,74,.14);color:var(--gold)}
+#bookList{max-height:46vh;overflow:auto}
+#bookList .it{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px;line-height:1.35}
+#bookList .it b{letter-spacing:2px;margin-right:8px}
+#bookList .it i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+#bookList .it i.ok{background:rgba(40,210,120,.2)}#bookList .it i.no{background:rgba(255,80,100,.2)}#bookList .it i.mid{background:rgba(255,200,80,.2)}
+#bookList .it div{opacity:.72;font-size:12.5px}
+/* ---------- dokunmatik ekran ---------- */
+body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#kbd,#ansClue{display:none}
+#pauseBtn{left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,10,30,.7);pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:0}
+#rotate{display:none;position:fixed;inset:0;z-index:30;background:#03020a;color:var(--gold);align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:18px;letter-spacing:2px;text-align:center}
+#rotate div{font-size:64px;animation:rot 2s infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.touch:not(.native) #rotate{display:flex}}
+body.touch .btn kbd,body.touch #hint{display:none!important}
+body.touch .btn:hover{filter:none;transform:none}
+body.touch #answer{left:0;right:0;bottom:0;transform:none;border-radius:16px 16px 0 0;background:rgba(6,8,26,.95);padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-bottom:none}
+body.touch #ansClue{display:block;font-size:14px;line-height:1.3;color:#dfe6ff;margin:0 auto 5px;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.touch #ansHead{margin-bottom:4px}
+body.touch #ansBar{margin:6px auto 6px;max-width:520px}
+body.touch #kbd{display:flex;flex-direction:column;gap:5px;max-width:820px;margin:0 auto}
+#kbd .r{display:flex;gap:4px;justify-content:center}
+#kbd button{flex:1;max-width:68px;height:40px;border:none;border-radius:8px;background:linear-gradient(180deg,#2a3170,#161b44);color:#fff;font:800 19px 'Segoe UI',system-ui,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.15);touch-action:manipulation;padding:0}
+#kbd button.down{background:linear-gradient(180deg,#38e1ff,#1a8db0);color:#001;transform:translateY(1px)}
+#kbd .wide{max-width:110px;flex:1.6;font-size:14px;letter-spacing:1px}
+#kbd .okk{background:linear-gradient(180deg,#ff4a6e,#b0123a)}
+#kbd .del{background:linear-gradient(180deg,#5a6080,#2c3048)}
+/* küçük yükseklik (yatay telefon) */
+@media (max-height:540px){
+  #live{top:8px;left:10px;gap:7px}#live .rec{font-size:10px;padding:3px 7px;letter-spacing:1px}#live .rec b{width:6px;height:6px;margin-right:5px}
+  #live .brand{font-size:14px;letter-spacing:2px}#live .diffTag{font-size:9px;padding:2px 5px}
+  #pips{top:8px;gap:3px;left:auto;right:96px;transform:none}.pip{width:21px;height:21px;font-size:9.5px;border-radius:5px}
+  #timer{top:6px;right:10px;width:74px;height:74px}#tText{font-size:19px}#tLbl{bottom:13px;font-size:7px;letter-spacing:2px}
+  #scoreBox{top:84px;right:10px;width:74px;padding:3px 0;border-radius:9px}#scoreBox small{font-size:8px;letter-spacing:2px}#scoreBox div{font-size:18px}
+  #streak{top:126px;right:10px;width:74px;font-size:10px;padding:4px 0;letter-spacing:1px}
+  #banner{bottom:70px;width:min(880px,80vw)}#bTag{font-size:11px}#bTag span{padding:4px 11px}
+  #bClue{padding:9px 16px;font-size:clamp(14px,2.6vw,19px)}
+  #controls{bottom:12px;gap:12px}#controls .btn{padding:12px 26px;font-size:15px}
+  #sub{bottom:auto;top:38px;font-size:13px;max-width:min(640px,64vw);padding:6px 11px}#sub b{font-size:10px}
+  .slot{width:34px;height:40px;font-size:22px;border-radius:7px}
+  #ansHead{font-size:11px}#ansHead b{font-size:13px}
+  #count{font-size:110px}#flash{font-size:clamp(34px,8vw,64px)}
+  #lower{bottom:24vh;left:5vw}#lower .n{font-size:18px;padding:6px 16px}#lower .r{font-size:11px;padding:4px 16px}
+  #skipHint{bottom:12px;right:12px;font-size:12px}
+  .panel{padding:14px 18px;border-radius:16px;max-height:96vh}
+  .logo{font-size:34px;letter-spacing:3px}.tagline{font-size:10px;margin:0 0 8px;letter-spacing:4px}
+  .cols{gap:16px}label.h{margin:6px 0 4px}input.txt{padding:8px 12px;font-size:15px}
+  .diff{padding:6px 8px}.diff b{font-size:14px}.diff span{font-size:10.5px;margin-top:2px}.diff em{margin-top:2px}
+  .toggles{margin-top:8px;gap:12px;font-size:13px}.voiceNote{margin-top:4px}
+  .go{margin-top:10px;padding:12px;font-size:17px}
+  .rules{display:none}.rules+.hs{margin-top:0}.diff span{display:none}.tagline{display:none}.logo{font-size:28px}
+  .row3 .btn{padding:9px 8px;font-size:12px}#btnDaily small{font-size:9.5px}
+  .menuRules{display:block!important}h3{margin:2px 0 5px}
+  #end .big{font-size:46px}#end .rank{font-size:17px}#end .stats{font-size:12px;margin:4px 0 8px}
+  table{font-size:12px}td,th{padding:4px 6px}.row2{margin-top:10px}
+  #bookList{max-height:42vh}.stats4 b{font-size:18px}.stats4 div{padding:5px}
+}
 </style>
 <script src="words.js"></script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+<script>
+/* Three.js: http(s) üzerinden (GitHub Pages, Android uygulaması) yerel kopya → çevrimdışı çalışır.
+   Dosya çift tıklanıp file:// ile açıldıysa tarayıcı yerel modüllere izin vermez → CDN kullanılır. */
+(() => {
+  const local = location.protocol !== 'file:';
+  const base = local ? './vendor/three/' : 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+  const s = document.createElement('script'); s.type = 'importmap';
+  s.textContent = JSON.stringify({ imports: { three: base + (local ? 'build/three.module.min.js' : 'build/three.module.js'), 'three/addons/': base + 'examples/jsm/' } });
+  document.currentScript.after(s);
+})();
 </script>
 </head>
 <body>
@@ -151,11 +231,15 @@ td.p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 </div>
 <div id="hint" class="hud hidden">Yazmaya başlarsanız da cevap moduna geçersiniz · <span class="kb">ESC</span> duraklat · <span class="kb">M</span> ses</div>
 <div id="answer" class="hud hidden">
+  <div id="ansClue"></div>
   <div id="ansHead">CEVABINIZ · <b id="ansSec">20</b> sn<span id="ansMsg"></span></div>
   <div id="slots"></div>
   <div id="ansBar"><i id="ansFill"></i></div>
+  <div id="kbd"></div>
   <input id="ansInput" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
 </div>
+<button id="pauseBtn" class="hud hidden" aria-label="Duraklat"><svg viewBox="0 0 20 20" width="16" height="16"><rect x="4" y="3" width="4" height="14" rx="1" fill="#fff"/><rect x="12" y="3" width="4" height="14" rx="1" fill="#fff"/></svg></button>
+<div id="rotate"><div>📱</div>Oynamak için telefonu yan çevir</div>
 <div id="flash" class="hud"></div>
 <div id="count" class="hud hidden"></div>
 <div id="skipHint" class="hud hidden">Geçmek için <span class="kb">ENTER</span></div>
@@ -195,6 +279,11 @@ td.p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
           <li>Doğru: sorunun değeri kadar puan. Yanlış ya da süre dolarsa: o kadar puan kaybı.</li>
           <li>Ana süre biterse yarışma biter. Eşitlikte kalan süre belirleyicidir.</li>
         </ul>
+        <div class="menuRules hidden-lg" style="display:none;font-size:12px;line-height:1.45;opacity:.85;margin-bottom:10px">14 soru (4→10 harf). Her harf 100 puan. <b>HARF AL</b> değeri 100 düşürür; <b>CEVAPLA</b> ana süreyi durdurur. Yanlış cevap puan götürür.</div>
+        <div class="row3" style="margin:0 0 6px">
+          <button class="btn" id="btnDaily">📅 GÜNÜN YARIŞMASI<small id="dailyNote">herkese aynı 14 soru</small></button>
+          <button class="btn" id="btnBook">📖 KELİME DEFTERİ</button>
+        </div>
         <div class="hs"><h3>REKORLAR</h3><div id="hsList"></div></div>
       </div>
     </div>
@@ -213,7 +302,15 @@ td.p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
   <div class="rank" id="endRank"></div>
   <div class="stats" id="endStats"></div>
   <table><thead><tr><th>#</th><th>KELİME</th><th>İPUCU</th><th>SONUÇ</th><th style="text-align:right">PUAN</th></tr></thead><tbody id="endRows"></tbody></table>
-  <div class="row2"><button class="btn go" id="btnAgain" style="margin:0">TEKRAR OYNA</button><button class="btn go sec" id="btnMenu" style="margin:0">MENÜ</button></div>
+  <div class="row2"><button class="btn go" id="btnAgain" style="margin:0">TEKRAR OYNA</button><button class="btn go" id="btnShare" style="margin:0">PAYLAŞ</button><button class="btn go sec" id="btnMenu" style="margin:0">MENÜ</button></div>
+</div></div>
+
+<div id="book" class="ov hidden"><div class="panel">
+  <div class="logo" style="font-size:38px">KELİME DEFTERİ</div>
+  <div class="stats4" id="bookStats"></div>
+  <div class="tabs"><button data-f="miss" class="sel">BİLEMEDİKLERİM</button><button data-f="ok">BİLDİKLERİM</button><button data-f="all">TÜMÜ</button></div>
+  <div id="bookList"></div>
+  <div class="row2"><button class="btn go sec" id="btnBookClose" style="margin:0">KAPAT</button></div>
 </div></div>
 
 <script type="module">
@@ -288,7 +385,7 @@ function addPool(d, text) {
   POOL[d] ||= {}; poolSeen[d] ||= new Set();
   text.trim().split('\n').forEach(line => {
     const k = line.indexOf('|'); if (k < 0) return;
-    const W = line.slice(0, k).trim(), c = line.slice(k + 1).trim(), L = [...W].length;
+    const W = line.slice(0, k).trim(), c = line.slice(k + 1).replace(/\s*\((?:I{1,3}|IV|VI{0,3})\)/g, '').trim(), L = [...W].length;
     if (L < 4 || L > 10 || poolSeen[d].has(W)) return; poolSeen[d].add(W);
     (POOL[d][L] ||= []).push({ w: W, c });
   });
@@ -297,16 +394,25 @@ for (const d in RAW) addPool(d, RAW[d]);
 if (window.WORDS) for (const d in window.WORDS) addPool(d, window.WORDS[d]);
 const poolSize = d => Object.values(POOL[d] || {}).reduce((s, a) => s + a.length, 0);
 const RKEY = 'sozustasi.recent';
-function pickTwo(diff, L) {
+function pickTwo(diff, L, rng) {
   let cand = POOL[diff][L] || [];
   if (cand.length < 2) cand = Object.values(POOL).flatMap(p => p[L] || []);
-  let recent; try { recent = new Set(JSON.parse(localStorage.getItem(RKEY)) || []); } catch { recent = new Set(); }
-  const fresh = cand.filter(e => !recent.has(e.w));
-  const src = fresh.length >= 2 ? fresh : cand;
-  const a = src[Math.floor(Math.random() * src.length)];
-  let b; do { b = src[Math.floor(Math.random() * src.length)]; } while (b.w === a.w && src.length > 1);
+  let src = cand, R = rng || Math.random;
+  if (!rng) { // günün yarışmasında herkes aynı soruları alsın diye "son görülenler" filtresi uygulanmaz
+    let recent; try { recent = new Set(JSON.parse(localStorage.getItem(RKEY)) || []); } catch { recent = new Set(); }
+    const fresh = cand.filter(e => !recent.has(e.w));
+    if (fresh.length >= 2) src = fresh;
+  }
+  const a = src[Math.floor(R() * src.length)];
+  let b; do { b = src[Math.floor(R() * src.length)]; } while (b.w === a.w && src.length > 1);
   return [a, b];
 }
+/* tarih tohumlu rastgele üreteç (mulberry32) — günün yarışması */
+function seeded(str) {
+  let h = 2166136261; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return () => { h = (h + 0x6D2B79F5) | 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function rememberWords(words) {
   try { const r = JSON.parse(localStorage.getItem(RKEY)) || []; localStorage.setItem(RKEY, JSON.stringify(r.concat(words).slice(-600))); } catch {}
 }
@@ -333,6 +439,17 @@ const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':
 const sanitize = s => s.toLocaleUpperCase('tr-TR').replace(/Â/g,'A').replace(/Î/g,'İ').replace(/Û/g,'U').replace(/[^A-ZÇĞİÖŞÜ]/g,'');
 const fold = s => s.replace(/Ç/g,'C').replace(/Ğ/g,'G').replace(/İ/g,'I').replace(/Ö/g,'O').replace(/Ş/g,'S').replace(/Ü/g,'U');
 const lower = s => s.toLocaleLowerCase('tr-TR');
+
+/* ===================== platform: Android uygulaması / dokunmatik ===================== */
+const NATIVE = window.SozNative || null;   // Android WebView köprüsü (TTS, titreşim, paylaşım)
+const TOUCH = !!NATIVE || matchMedia('(pointer:coarse)').matches;
+document.body.classList.toggle('touch', TOUCH);
+document.body.classList.toggle('native', !!NATIVE);
+let hapticOn = localStorage.getItem('sozustasi.haptic') !== '0';
+function haptic(p) {
+  if (!hapticOn) return;
+  try { if (NATIVE) NATIVE.vibrate(Array.isArray(p) ? p.join(',') : String(p)); else if (TOUCH && navigator.vibrate) navigator.vibrate(p); } catch {}
+}
 
 const tweens = [];
 function tween(dur, fn, { delay = 0, ease = easeOutCubic, done } = {}) { tweens.push({ t: -delay, dur, fn, ease, done }); }
@@ -507,13 +624,21 @@ const Snd = {
 };
 
 /* ===================== SUNUCU KONUŞMASI ===================== */
-let trVoice = null, voiceOn = true, speakQ = 0, fakeBusy = 0;
+let trVoice = null, voiceOn = true, speakQ = 0, fakeBusy = 0, nativeVoice = '';
 function loadVoices() {
+  if (NATIVE) { $('#voiceNote').textContent = nativeVoice ? `Ses: ${nativeVoice}` : 'Türkçe ses motoru hazırlanıyor… (yoksa sunucu altyazıyla konuşur)'; return; }
   const vs = speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
   trVoice = vs.find(v => /natural|online|neural/i.test(v.name)) || vs[0] || null;
   $('#voiceNote').textContent = trVoice ? `Ses: ${trVoice.name}` : 'Bu tarayıcıda Türkçe ses yok; sunucu altyazıyla konuşur (Edge\'de "Emel" doğal sesi var).';
 }
-if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+/* Android TextToSpeech köprüsü: uygulama hazır olunca __ttsReady, her cümle bitince __ttsDone çağırır */
+const ttsWait = {}, ttsText = {}; let ttsSeq = 0;
+window.__ttsReady = name => { nativeVoice = name || ''; loadVoices(); };
+window.__ttsStart = id => { if (ttsText[id]) setSub(ttsText[id].t, ttsText[id].ms); };
+window.__ttsDone = id => { delete ttsText[id]; const f = ttsWait[id]; if (f) { delete ttsWait[id]; f(); } };
+if (NATIVE) { try { nativeVoice = NATIVE.ttsInfo() || ''; } catch {} }
+if (!NATIVE && 'speechSynthesis' in window) { speechSynthesis.onvoiceschanged = loadVoices; }
+setTimeout(loadVoices, 0);
 let subTimer = 0;
 function setSub(text, ms = 4000) {
   $('#subText').textContent = text; $('#sub').classList.remove('fade');
@@ -530,7 +655,12 @@ function say(text, mode = 'cut') {
   return new Promise(res => {
     let done = false; const fin = () => { if (done) return; done = true; speakQ = Math.max(0, speakQ - 1); res(); };
     speakQ++;
-    if (voiceOn && trVoice && 'speechSynthesis' in window) {
+    if (voiceOn && NATIVE && nativeVoice) {
+      const id = 'u' + (++ttsSeq); ttsWait[id] = fin; ttsText[id] = { t: text, ms: est + 1500 };
+      NATIVE.speak(text, id, mode === 'queue' ? 1 : 0);
+      if (mode !== 'queue') setSub(text, est + 1500);
+      setTimeout(fin, est * 2.5 + 5000);
+    } else if (voiceOn && trVoice && 'speechSynthesis' in window) {
       const u = new SpeechSynthesisUtterance(text); u.voice = trVoice; u.lang = trVoice.lang; u.rate = 1.1; u.pitch = 0.95;
       u.onstart = () => setSub(text, est + 1500); u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u); if (mode !== 'queue') setSub(text, est + 1500);
@@ -542,7 +672,11 @@ function say(text, mode = 'cut') {
     }
   });
 }
-function hush() { if ('speechSynthesis' in window) speechSynthesis.cancel(); speakQ = 0; fakeBusy = 0; }
+function hush() {
+  if (NATIVE) { try { NATIVE.stopSpeak(); } catch {} for (const k in ttsWait) { const f = ttsWait[k]; delete ttsWait[k]; delete ttsText[k]; f(); } }
+  else if ('speechSynthesis' in window) speechSynthesis.cancel();
+  speakQ = 0; fakeBusy = 0;
+}
 
 const LINES = {
   firstOfLen: n => pick([`Şimdi ${n} harfli sorulara geçiyoruz.`, `Geldik ${n} harflilere.`, `${n} harfli ilk sorumuz geliyor.`, `Sıra ${n} harflilerde.`]),
@@ -573,7 +707,7 @@ const LINES = {
 };
 
 /* ===================== KALİTE AYARI ===================== */
-const QUALITY = localStorage.getItem('sozustasi.q') || 'yuksek';
+const QUALITY = localStorage.getItem('sozustasi.q') || (TOUCH ? 'orta' : 'yuksek');
 const HIGH = QUALITY === 'yuksek', LOW = QUALITY === 'dusuk';
 
 /* ===================== RENDERER / SAHNE ===================== */
@@ -1140,7 +1274,26 @@ const el = {
   banner: $('#banner'), bLen: $('#bLen'), bVal: $('#bVal'), bClue: $('#bClue'), controls: $('#controls'), hint: $('#hint'),
   answer: $('#answer'), slots: $('#slots'), ansSec: $('#ansSec'), ansFill: $('#ansFill'), ansInput: $('#ansInput'), ansMsg: $('#ansMsg'),
   flash: $('#flash'), count: $('#count'), skip: $('#skipHint'), menu: $('#menu'), pause: $('#pause'), end: $('#end'), lower: $('#lower'), suspense: $('#suspense'),
+  kbd: $('#kbd'), ansClue: $('#ansClue'), pauseBtn: $('#pauseBtn'), book: $('#book'),
 };
+const focusInput = () => { if (!TOUCH) el.ansInput.focus(); };
+if (TOUCH) { el.ansInput.readOnly = true; el.ansInput.setAttribute('inputmode', 'none'); el.skip.innerHTML = 'Geçmek için <span class="kb">DOKUN</span>'; }
+/* ekran klavyesi: Türkçe Q düzeni */
+const KB_ROWS = ['QWERTYUIOPĞÜ', 'ASDFGHJKLŞİ', '⌫ZXCVBNMÖÇ✓'];
+el.kbd.innerHTML = KB_ROWS.map(r => `<div class="r">${[...r].map(k => `<button data-k="${k}" class="${k === '⌫' ? 'wide del' : k === '✓' ? 'wide okk' : ''}">${k === '✓' ? 'GÖNDER' : k}</button>`).join('')}</div>`).join('');
+el.kbd.addEventListener('pointerdown', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.preventDefault(); b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 110);
+  kbPress(b.dataset.k);
+});
+function kbPress(k) {
+  if (!G || G.state !== 'answer' || G.paused) return;
+  haptic(9);
+  if (k === '✓') return submitAnswer();
+  const v = [...el.ansInput.value];
+  if (k === '⌫') { if (!v.length) return; v.pop(); } else if (v.length < cur().len) v.push(k); else return;
+  el.ansInput.value = v.join(''); el.ansInput.dispatchEvent(new Event('input'));
+}
 function flashText(txt, cls) { el.flash.className = 'hud ' + cls; el.flash.textContent = txt; void el.flash.offsetWidth; el.flash.classList.add('pop'); }
 let lowerT = 0;
 function lowerThird(name, role, ms = 3500) { $('#lowerN').textContent = name; $('#lowerR').textContent = role; show(el.lower); el.lower.style.animation = 'none'; void el.lower.offsetWidth; el.lower.style.animation = ''; clearTimeout(lowerT); lowerT = setTimeout(() => hide(el.lower), ms); }
@@ -1184,22 +1337,23 @@ el.ansInput.addEventListener('input', () => {
   const v = [...sanitize(el.ansInput.value)].slice(0, cur().len).join('');
   el.ansInput.value = v; el.ansMsg.textContent = ''; renderSlots(); Snd.key();
 });
-el.slots.addEventListener('click', () => el.ansInput.focus());
+el.slots.addEventListener('click', focusInput);
 
 /* ===================== OYUN AKIŞI ===================== */
-function newGame(name, diff) {
+function newGame(name, diff, daily = null) {
   const qs = [];
-  for (let L = 4; L <= 10; L++) pickTwo(diff, L).forEach(p => qs.push({ word: p.w, clue: p.c, len: L, revealed: new Set(), status: 'pending', points: 0, given: '' }));
+  const rng = daily ? seeded('sozustasi-' + daily) : null;
+  for (let L = 4; L <= 10; L++) pickTwo(diff, L, rng).forEach(p => qs.push({ word: p.w, clue: p.c, len: L, revealed: new Set(), status: 'pending', points: 0, given: '' }));
   rememberWords(qs.map(q => q.word));
   hush(); tweens.length = 0;
-  G = { name, diff, cfg: DIFF[diff], qs, idx: 0, score: 0, disp: 0, time: DIFF[diff].total, ansTime: 0, state: 'intro', paused: false, token: ++tokenSeq,
+  G = { name, diff, daily, cfg: DIFF[diff], qs, idx: 0, score: 0, disp: 0, time: DIFF[diff].total, ansTime: 0, state: 'intro', paused: false, token: ++tokenSeq,
         bought: 0, skipped: false, streak: 0, best: 0, warned: {}, idleT: 0, idleN: 0, aWarn: false, milestones: {} };
   G.skipP = new Promise(r => G.skipR = r);
   tiles.forEach(t => t.holder.visible = false); drawStrip('');
   lastHeaderKey = ''; lastContScore = null;
-  $('#diffTag').textContent = G.cfg.label;
+  $('#diffTag').textContent = daily ? 'GÜNLÜK' : G.cfg.label;
   hide(el.menu, el.end, el.pause, el.banner, el.controls, el.hint, el.answer, el.streak, el.suspense);
-  show(el.live, el.pips, el.timer, el.scoreBox);
+  show(el.live, el.pips, el.timer, el.scoreBox); if (TOUCH) show(el.pauseBtn);
   renderPips(); updateHUD(1);
   runIntro();
 }
@@ -1216,10 +1370,11 @@ async function runIntro() {
   if (!G.skipped) { Snd.applause(3, 0.4); exciteAudience(1.4); }
   await step(say(`Bu akşamki yarışmacımız ${G.name}! Hoş geldiniz, nasılsınız? Heyecanlı mısınız?`)); if (!alive(tok)) return;
   setShot('two', true);
+  if (G.daily) await step(say(`Bugün günün yarışmasındayız: herkes aynı on dört soruyla yarışıyor!`)); if (!alive(tok)) return;
   await step(say(`Kuralları hatırlatayım. ${G.cfg.minW} dakikanız var. Dörtten on harfe, toplam on dört soru. Her harf yüz puan. Harf alırsanız değer düşer, yanlış cevap ise puan kaybettirir. Hazırsanız... süreniz başlıyor!`)); if (!alive(tok)) return;
   hide(el.skip, el.lower); setShot('main');
   for (const n of ['3', '2', '1']) {
-    el.count.textContent = n; show(el.count); Snd.tone(660, 0.18, { type: 'triangle', v: 0.14, lp: 3000 }); Snd.boom();
+    el.count.textContent = n; show(el.count); haptic(30); Snd.tone(660, 0.18, { type: 'triangle', v: 0.14, lp: 3000 }); Snd.boom();
     await wait(700); if (!alive(tok)) { hide(el.count); return; }
   }
   el.count.textContent = 'BAŞLA!'; Snd.tone(1320, 0.5, { type: 'triangle', v: 0.14, lp: 4000, verb: 0.5 }); flashWall(0x38e1ff, 0.8); moodLights(0x38e1ff, 1.5);
@@ -1242,7 +1397,7 @@ function buyLetter() {
   for (let i = 0; i < q.len; i++) if (!q.revealed.has(i)) hiddenIdx.push(i);
   if (!hiddenIdx.length) return;
   const i = pick(hiddenIdx); q.revealed.add(i); G.bought++; G.idleT = 0;
-  flipTile(i, [...q.word][i], 'buy'); Snd.reveal(); updateBanner(false);
+  flipTile(i, [...q.word][i], 'buy'); Snd.reveal(); updateBanner(false); haptic(22);
   const left = q.len - q.revealed.size;
   if (left === 0) { G.state = 'wait'; later(0.7, () => resolve('empty'), G.token); }
   else if (left === 1) say(pick(LINES.lastLetter), 'soft');
@@ -1257,7 +1412,8 @@ function buzz(prefill) {
   buildSlots(); el.ansInput.value = prefill ? [...sanitize(prefill)].slice(0, cur().len).join('') : '';
   el.ansMsg.textContent = ''; renderSlots();
   hide(el.controls, el.hint); show(el.answer);
-  el.ansInput.focus();
+  el.ansClue.textContent = cur().clue; haptic(45);
+  focusInput();
   later(1.1, () => { if (G.state === 'answer') setShot('main'); }, G.token);
 }
 function submitAnswer() {
@@ -1281,6 +1437,7 @@ function resolve(kind) {
   G.state = 'resolve'; hide(el.answer, el.controls, el.hint, el.suspense); el.ansInput.blur();
   const val = qValue(q), pts = kind === 'correct' ? val : kind === 'empty' ? 0 : -val, prevScore = G.score;
   q.status = kind; q.points = pts; G.score += pts;
+  logWord(q); haptic(kind === 'correct' ? [35, 60, 35, 60, 110] : kind === 'empty' ? 70 : [220]);
   const style = kind === 'correct' ? 'correct' : kind === 'empty' ? 'empty' : 'wrong', letters = [...q.word];
   let k = 0;
   for (let i = 0; i < q.len; i++) { if (q.revealed.has(i)) recolorTile(i, letters[i], style, k * 0.05); else flipTile(i, letters[i], style, k * 0.07); k++; }
@@ -1345,7 +1502,7 @@ function endGame(kind) {
     if (G.score > 0) { confetti(G.score >= 5000 ? 500 : 250); Snd.applause(6, 0.55); Snd.sting(); exciteAudience(3); moodLights(0xffc94a, 4); flashWall(0xffc94a, 0.8); }
     else Snd.crowd('aww');
     setShot('orbit');
-    saveScore(); later(1.2, showEnd, tok);
+    saveScore(); saveStats(); if (G.score > 0) haptic([60, 80, 60, 80, 200]); later(1.2, showEnd, tok);
   }, tok);
 }
 function rankOf(s) { return s >= 8000 ? 'SÖZ USTASI! 🏆' : s >= 6000 ? 'KELİME KURDU' : s >= 4000 ? 'ÇOK İYİ YARIŞMACI' : s >= 2000 ? 'ISINMA TURU' : s > 0 ? 'BİR DAHAKİ SEFERE!' : 'ŞANSSIZ BİR GÜN'; }
@@ -1366,14 +1523,14 @@ function togglePause(force) {
   if (!G || !['question', 'answer'].includes(G.state)) return;
   G.paused = force !== undefined ? force : !G.paused;
   if (G.paused) { show(el.pause); hush(); }
-  else { hide(el.pause); if (G.state === 'answer') el.ansInput.focus(); }
+  else { hide(el.pause); if (G.state === 'answer') focusInput(); }
 }
 function toMenu() {
   if (G) G.token = ++tokenSeq;
   G = null; hush(); Snd.musicStop(); tweens.length = 0;
   tiles.forEach(t => t.holder.visible = false); drawStrip(''); drawHeader('—', '—', '—', false, false);
-  hide(el.pause, el.end, el.banner, el.controls, el.hint, el.answer, el.live, el.pips, el.timer, el.scoreBox, el.skip, el.count, el.streak, el.lower, el.suspense);
-  renderScores(); show(el.menu); setShot('orbit');
+  hide(el.pause, el.end, el.pauseBtn, el.banner, el.controls, el.hint, el.answer, el.live, el.pips, el.timer, el.scoreBox, el.skip, el.count, el.streak, el.lower, el.suspense);
+  renderScores(); renderDaily(); show(el.menu); setShot('orbit');
 }
 
 const SKEY = 'sozustasi.scores';
@@ -1386,6 +1543,76 @@ function renderScores() {
   const a = loadScores().slice(0, 8);
   $('#hsList').innerHTML = a.length ? a.map((s, i) => `<div><span>${i + 1}. ${s.name.replace(/[<>&]/g, '')}<i>${DIFF[s.diff]?.label || ''} · ${s.date}</i></span><b style="color:#ffc94a">${s.score}</b></div>`).join('') : '<div style="opacity:.5">Henüz rekor yok — ilk sen ol!</div>';
 }
+
+/* ===================== KELİME DEFTERİ, İSTATİSTİK, GÜNÜN YARIŞMASI, PAYLAŞ ===================== */
+const BKEY = 'sozustasi.book', STKEY = 'sozustasi.stats', DKEY = 'sozustasi.daily';
+const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function logWord(q) {
+  const b = jget(BKEY, []).filter(x => x.w !== q.word);
+  b.push({ w: q.word, c: q.clue, r: q.status, t: Date.now() });
+  jset(BKEY, b.slice(-800));
+}
+function saveStats() {
+  const st = jget(STKEY, { games: 0, total: 0, best: 0, asked: 0, correct: 0, streak: 0, letters: 0 });
+  const asked = G.qs.filter(q => !['skipped', 'pending'].includes(q.status)).length, correct = G.qs.filter(q => q.status === 'correct').length;
+  st.games++; st.total += G.score; st.best = Math.max(st.best, G.score); st.asked += asked; st.correct += correct; st.streak = Math.max(st.streak, G.best); st.letters += G.bought;
+  jset(STKEY, st);
+  if (G.daily) { const d = jget(DKEY, {}); if (!d[G.daily]) { d[G.daily] = { score: G.score, grid: shareGrid() }; jset(DKEY, d); } }
+}
+function renderDaily() {
+  const d = jget(DKEY, {})[todayKey()];
+  $('#dailyNote').textContent = d ? `bugünkü skorun: ${d.score.toLocaleString('tr-TR')}` : 'herkese aynı 14 soru';
+}
+let bookFilter = 'miss';
+function renderBook() {
+  const st = jget(STKEY, { games: 0, total: 0, best: 0, asked: 0, correct: 0, streak: 0 });
+  const b = jget(BKEY, []).slice().reverse();
+  $('#bookStats').innerHTML = [[st.games, 'YARIŞMA'], [st.best.toLocaleString('tr-TR'), 'EN İYİ'], [st.asked ? Math.round(100 * st.correct / st.asked) + '%' : '—', 'İSABET'], [st.streak, 'EN UZUN SERİ']]
+    .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const lab = { correct: ['bildin', 'ok'], wrong: ['yanlış', 'no'], timeout: ['süre doldu', 'no'], empty: ['açıldı', 'mid'] };
+  const list = b.filter(x => bookFilter === 'all' || (bookFilter === 'ok' ? x.r === 'correct' : x.r !== 'correct'));
+  $('#bookList').innerHTML = list.length ? list.slice(0, 300).map(x => { const [t, c] = lab[x.r] || ['—', 'mid']; return `<div class="it"><b>${x.w}</b><i class="${c}">${t}</i><div>${x.c}</div></div>`; }).join('')
+    : `<div style="opacity:.55;padding:14px 4px">${bookFilter === 'miss' ? 'Bilemediğin kelime yok — ya hiç oynamadın ya da gerçek bir söz ustasısın!' : 'Henüz kayıt yok. Oynadıkça kelimeler buraya eklenir.'}</div>`;
+  document.querySelectorAll('#book .tabs button').forEach(t => t.classList.toggle('sel', t.dataset.f === bookFilter));
+}
+document.querySelectorAll('#book .tabs button').forEach(t => t.onclick = () => { bookFilter = t.dataset.f; renderBook(); });
+$('#btnBook').onclick = () => { renderBook(); show(el.book); };
+$('#btnBookClose').onclick = () => hide(el.book);
+const GRID = { correct: '🟩', wrong: '🟥', timeout: '🟥', empty: '🟨', timeup: '⬛', skipped: '⬛', pending: '⬛' };
+const shareGrid = () => G.qs.map(q => GRID[q.status] || '⬛').join('');
+function shareResult() {
+  if (!G) return;
+  const correct = G.qs.filter(q => q.status === 'correct').length;
+  const head = G.daily ? `Günün Yarışması ${G.daily.split('-').reverse().join('.')}` : G.cfg.label;
+  const text = `SÖZ USTASI 🎙️ ${head}\n${G.score.toLocaleString('tr-TR')} puan · ${correct}/14 doğru · ${rankOf(G.score)}\n${shareGrid().slice(0, 7)}\n${shareGrid().slice(7)}\nhttps://ef777.github.io/soz-ustasi/`;
+  if (NATIVE) return NATIVE.share(text);
+  if (navigator.share) return navigator.share({ text }).catch(() => {});
+  navigator.clipboard?.writeText(text).then(() => flashText('KOPYALANDI', 'neutral'), () => {});
+}
+$('#btnShare').onclick = shareResult;
+$('#btnDaily').onclick = () => {
+  const name = ($('#nameIn').value.trim() || 'Yarışmacı').slice(0, 18);
+  try { localStorage.setItem('sozustasi.name', name); } catch {}
+  voiceOn = $('#optVoice').checked; Snd.init(); Snd.setSfx($('#optSfx').checked); Snd.setMusic($('#optMusic').checked);
+  newGame(name, 'normal', todayKey());
+};
+renderDaily();
+
+/* dokunmatik: duraklat düğmesi, dokunarak girişi geçme */
+el.pauseBtn.onclick = () => { if (G && G.state === 'intro') skipIntro(); else togglePause(); };
+addEventListener('pointerdown', e => { if (G && G.state === 'intro' && !e.target.closest('button,.ov')) skipIntro(); });
+/* Android: geri tuşu ve uygulama arka plana gidince */
+window.__onBack = () => {
+  if (!el.book.classList.contains('hidden')) return hide(el.book);
+  if (G && G.paused) return togglePause(false);
+  if (G && ['question', 'answer'].includes(G.state)) return togglePause(true);
+  if (G && ['suspense', 'resolve', 'wait'].includes(G.state)) return; // cevap açılırken yok say
+  if (G) return toMenu();
+  if (NATIVE) NATIVE.exitApp();
+};
+window.__appPause = () => { if (G && !G.paused) togglePause(true); hush(); try { Snd.ctx && Snd.ctx.suspend(); } catch {} };
+window.__appResume = () => { try { Snd.ctx && Snd.ctx.resume(); } catch {} };
 
 /* ===================== GİRDİ ===================== */
 let selDiff = localStorage.getItem('sozustasi.diff') || 'zor';
@@ -1408,10 +1635,11 @@ $('#btnLetter').onclick = e => { e.currentTarget.blur(); buyLetter(); };
 $('#btnAnswer').onclick = e => { e.currentTarget.blur(); buzz(''); };
 $('#btnResume').onclick = () => togglePause(false);
 $('#btnQuit').onclick = toMenu;
-$('#btnAgain').onclick = () => { const n = G ? G.name : 'Yarışmacı', d = G ? G.diff : selDiff; newGame(n, d); };
+$('#btnAgain').onclick = () => { const n = G ? G.name : 'Yarışmacı', d = G ? G.diff : selDiff; newGame(n, G && G.daily ? 'normal' : d, G && G.daily ? todayKey() : null); };
 $('#btnMenu').onclick = toMenu;
 
 addEventListener('keydown', e => {
+  if (!el.book.classList.contains('hidden')) { if (e.key === 'Escape') hide(el.book); return; }
   if (!el.menu.classList.contains('hidden')) { if (e.key === 'Enter' && e.target.tagName !== 'SELECT') { e.preventDefault(); startFromMenu(); } return; }
   if ((e.key === 'm' || e.key === 'M') && (!G || G.state !== 'answer')) { Snd.setMuted(!Snd.muted); $('#muteTag').textContent = Snd.muted ? 'SES KAPALI (M)' : ''; if (Snd.muted) hush(); return; }
   if (!G) return;
@@ -1424,7 +1652,12 @@ addEventListener('keydown', e => {
     else if (e.key.length === 1 && /\p{L}/u.test(e.key) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); buzz(e.key); }
   } else if (G.state === 'answer') {
     if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }
-    else if (document.activeElement !== el.ansInput) el.ansInput.focus();
+    else if (document.activeElement !== el.ansInput) {
+      if (TOUCH) { // dokunmatik cihazda fiziksel klavye: tuşları ekran klavyesine yönlendir
+        e.preventDefault();
+        if (e.key === 'Backspace') kbPress('⌫'); else if (e.key.length === 1) { const s = sanitize(e.key); if (s) kbPress(s); }
+      } else el.ansInput.focus();
+    }
   } else if (G.state === 'end' && e.key === 'Enter' && !el.end.classList.contains('hidden')) { e.preventDefault(); $('#btnAgain').click(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.paused) togglePause(true); });
@@ -1439,7 +1672,7 @@ function gameTick(dt) {
   if (G.state === 'question') {
     const prev = G.time; G.time -= dt;
     const a = Math.ceil(prev), b = Math.ceil(G.time);
-    if (a !== b && b <= 10 && b > 0) Snd.tick();
+    if (a !== b && b <= 10 && b > 0) { Snd.tick(); if (b <= 5) haptic(12); }
     for (const [th, key, cls] of [[60, 't60', 'neutral'], [30, 't30', 'warn'], [10, 't10', 'bad']]) {
       if (prev > th && G.time <= th && !G.warned[key] && G.cfg.total > th) {
         G.warned[key] = 1; say(pick(LINES[key]), th === 10 ? 'cut' : 'queue');
@@ -1451,7 +1684,7 @@ function gameTick(dt) {
     if (G.time <= 0) { G.time = 0; endGame('time'); }
   } else if (G.state === 'answer') {
     const prev = Math.ceil(G.ansTime); G.ansTime -= dt; const now = Math.ceil(G.ansTime);
-    if (now !== prev && now > 0) Snd.tock(now <= 5);
+    if (now !== prev && now > 0) { Snd.tock(now <= 5); if (now <= 3) haptic(14); }
     if (G.ansTime <= 5 && !G.aWarn && G.cfg.answer > 8) { G.aWarn = true; say(pick(LINES.a5), 'soft'); }
     if (G.ansTime <= 0) { G.ansTime = 0; resolve('timeout'); }
   }
@@ -1461,7 +1694,7 @@ function loop() {
   const dt = Math.min(0.05, clock.getDelta()); T += dt;
   updTweens(dt);
   if (G && !G.paused) gameTick(dt);
-  if (G) updateHUD(dt);
+  if (G) { updateHUD(dt); el.pauseBtn.style.visibility = G.state === 'answer' ? 'hidden' : ''; }
   animateScene(dt, T);
   updateCamera(dt, T);
   tvPass.uniforms.uTime.value = T % 100;

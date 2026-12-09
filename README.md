@@ -1,13 +1,18 @@
+<p align="center"><img src="docs/ikon.png" width="110" alt="Söz Ustası simgesi"></p>
+
 # SÖZ USTASI — 3D Canlı Kelime Yarışması
 
-Tarayıcıda çalışan, **Three.js** ile yapılmış, canlı TV yarışması havasında bir Türkçe kelime oyunu.
+Canlı TV yarışması havasında, **Three.js** ile yapılmış bir Türkçe kelime oyunu. Tarayıcıda ve **Android**'de çalışır.
 Sunucu tanımı okur, sen kelimeyi bilmeye çalışırsın: süre akar, harf alırsın, seyirci alkışlar, ışıklar yanar.
 
-**▶ Hemen oyna:** https://ef777.github.io/soz-ustasi/
+| | |
+|---|---|
+| **▶ Tarayıcıda oyna** | https://ef777.github.io/soz-ustasi/ |
+| **📱 Android APK indir** | [Son sürüm (Releases)](https://github.com/ef777/soz-ustasi/releases/latest) |
 
 ![Oynanış](docs/demo.gif)
 
-> Kurulum yok, sunucu yok, derleme yok: tek bir HTML dosyası + kelime havuzu.
+> Kurulum yok, sunucu yok, derleme yok: tek bir HTML dosyası + kelime havuzu. Android uygulaması da aynı dosyayı paketler.
 
 ---
 
@@ -28,6 +33,43 @@ Sunucu tanımı okur, sen kelimeyi bilmeye çalışırsın: süre akar, harf al�
 - Seri (🔥), puan eşikleri, süre uyarıları, rekor tablosu, son çıkan kelimeleri tekrar sormama.
 - **Grafik kalitesi** seçimi (Yüksek / Orta / Düşük): zayıf ekran kartlarında da çalışır.
 
+- **📅 Günün Yarışması:** Her gün herkese aynı 14 soru sorulur. Skorunu paylaşıp arkadaşlarınla karşılaştırabilirsin.
+- **📖 Kelime Defteri:** Sorulan her kelime tanımıyla birlikte kaydedilir. "Bilemediklerim" listesinden tekrar çalışabilirsin. Yarışma sayısı, en iyi skor, isabet oranı ve en uzun seri istatistikleri de burada.
+- **Paylaş:** Sonucu 🟩🟥🟨 kareleriyle metin olarak paylaşırsın.
+
+## 📱 Android sürümü
+
+| | |
+|---|---|
+| ![Telefonda oyun](docs/mobil-oyun.jpg) | ![Ekran klavyesi](docs/mobil-klavye.jpg) |
+| Telefonda (gerçek cihaz) | Türkçe Q ekran klavyesi |
+| ![Sunucu](docs/mobil-sunucu.jpg) | ![Menü](docs/mobil-menu.jpg) |
+| Sunucu, telefonun Türkçe sesiyle konuşur | Menü: Günün Yarışması, Kelime Defteri |
+
+Web sürümünden farklı olarak Android uygulamasında şunlar var:
+
+- **İnternetsiz çalışır:** Three.js ve 20.000 kelime APK'nın içinde (~800 KB).
+- **Telefonun kendi Türkçe sesi:** Sunucu, Google veya Samsung TTS ile konuşur.
+- **Titreşim:** Harf alırken, cevap verirken, doğru/yanlış açılırken ve son saniyelerde titrer.
+- **Türkçe Q ekran klavyesi:** Sistem klavyesi açılmaz, sahne kapanmaz.
+- **Ekran düzeni:** Yatay tam ekran, ekran kararmaz, çentikli ekran desteği.
+- **Geri tuşu:** Oyunu duraklatır. Uygulama arka plana geçince oyun kendiliğinden durur.
+- **Paylaşım:** Skor Android paylaşım menüsüyle gönderilir.
+
+**Kurulum:** [Releases](https://github.com/ef777/soz-ustasi/releases/latest) sayfasından `SozUstasi-*.apk` dosyasını indir ve aç. Android "bilinmeyen kaynak" izni isteyebilir. En az Android 8.0 gerekir.
+
+**Kaynaktan derlemek için:**
+
+```bash
+cd android
+./gradlew assembleRelease        # Windows: gradlew.bat assembleRelease
+# çıktı: android/app/build/outputs/apk/release/app-release.apk
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Derleme, depo kökündeki `index.html`, `words.js` ve `vendor/` dosyalarını otomatik olarak APK'ya kopyalar. Oyunda yaptığın değişiklik iki platforma da yansır.
+Telefonun tarayıcısında açınca da web sürümü dokunmatik moda geçer: ekran klavyesi, duraklat düğmesi ve titreşim burada da çalışır.
+
 ## Kurallar
 
 - 4'ten 10 harfe kadar her uzunlukta **2 soru**, toplam **14 soru**.
@@ -44,7 +86,7 @@ Sunucu tanımı okur, sen kelimeyi bilmeye çalışırsın: süre akar, harf al�
 | `Boşluk` | Harf al |
 | `Enter` / harf yazmak | Cevap moduna geç |
 | `Enter` | Cevabı gönder |
-| `Esc` | Duraklat |
+| `Esc` | Duraklat (telefonda ⏸ düğmesi / geri tuşu) |
 | `M` | Sesi aç/kapat |
 
 ## Ekran görüntüleri
@@ -62,15 +104,13 @@ Sunucu tanımı okur, sen kelimeyi bilmeye çalışırsın: süre akar, harf al�
 
 ## Yerelde çalıştırma
 
-İnternet bağlantısı gerekir, çünkü Three.js CDN'den yüklenir.
-
 ```bash
 git clone https://github.com/ef777/soz-ustasi.git
 cd soz-ustasi
-# index.html dosyasını Chrome / Edge ile açman yeterli.
-# İstersen yerel sunucu ile:
-python -m http.server 8000   # → http://localhost:8000
+python -m http.server 8000   # → http://localhost:8000  (tamamen çevrimdışı çalışır)
 ```
+
+`index.html` dosyasını çift tıklayarak da açabilirsin. Bu durumda tarayıcı yerel modüllere izin vermediği için Three.js CDN'den yüklenir ve internet gerekir.
 
 **Ses ipucu:** Sunucunun en doğal Türkçe sesi **Microsoft Edge**'deki *"Microsoft Emel Online (Natural)"*.
 Chrome'da Türkçe ses yoksa oyun altyazıyla devam eder.
@@ -81,8 +121,10 @@ Chrome'da Türkçe ses yoksa oyun altyazıyla devam eder.
 
 | Dosya | Açıklama |
 |---|---|
-| `index.html` | Oyunun tamamı (Three.js sahnesi, oyun mantığı, ses, arayüz) |
+| `index.html` | Oyunun tamamı (Three.js sahnesi, oyun mantığı, ses, arayüz, dokunmatik mod) |
 | `words.js` | Kelime havuzu (`window.WORDS`, zorluk seviyesine göre) |
+| `vendor/three/` | Three.js 0.170 (sadece kullanılan modüller, MIT) |
+| `android/` | Android uygulaması (WebView kabuğu + TTS/titreşim/paylaşım köprüsü) |
 | `build_words.py` | Kelime havuzunu sözlük + sıklık listesinden üreten betik |
 | `index_v1.html` | Oyunun ilk sürümü (karşılaştırma için) |
 
@@ -104,14 +146,15 @@ Betik şunları yapar:
 
 ## Teknik notlar
 
-- Three.js 0.170 (importmap ile CDN).
+- Three.js 0.170 (importmap; yerel kopya, `file://` ile açılınca CDN).
+- Android: `WebView`, dosyaları `https://appassets.androidplatform.net/` sahte adresinden sunar, çünkü ES modülleri `file://` ile çalışmaz. JS köprüsünün adı `window.SozNative`: `speak`, `stopSpeak`, `vibrate`, `share`.
 - Efekt zinciri: EffectComposer (MSAA HalfFloat), Bokeh DOF, UnrealBloom, özel TV geçişi (vinyet, gren, renk sapması).
 - Bazı GPU'larda (ör. Intel Arc) shader'da oluşan NaN pikseller bloom ile siyah karelere dönüşebiliyor. Bunu önlemek için bloom'dan önce bir *sanitize* geçişi NaN/Inf değerleri temizler.
 - Sunucu sesi: `speechSynthesis` (tr-TR).
 
 ## Lisans ve kaynaklar
 
-- Kod: [MIT](LICENSE).
+- Kod: [MIT](LICENSE). Three.js: MIT (`vendor/three/LICENSE`).
 - Kelime tanımları **TDK Güncel Türkçe Sözlük** verisinden türetilmiştir. Hakları Türk Dil Kurumu'na aittir. Bu veri yalnızca eğitim ve eğlence amaçlı, ticari olmayan kullanım için eklenmiştir.
 - Sıklık verisi: hermitdave/FrequencyWords (CC BY-SA 4.0).
 - Oyun, televizyondaki kelime yarışması formatlarından **esinlenmiş özgün** bir yapımdır. Sunucu, yarışma adı ve tasarım hayalîdir. Herhangi bir TV programıyla bağlantısı yoktur.
