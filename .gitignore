@@ -1,0 +1,4 @@
+__pycache__/
+*.gz
+tr_50k.txt
+.DS_Store
